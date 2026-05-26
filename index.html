@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEGO English School - Unit 5 Session 1: Taking Transportation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #6B3FA0;
+      --secondary: #9B59B6;
+      --accent: #E1B8E7;
+      --light-bg: #F3E5F5;
+      --dark: #3D1A47;
+      --text: #2C3E50;
+      --success: #27AE60;
+      --error: #E74C3C;
+    }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: linear-gradient(135deg, var(--light-bg) 0%, #E8D5F2 100%);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    #app {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--light-bg) 0%, #E8D5F2 100%);
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      padding: 0;
+      overflow-y: auto;
+    }
+
+    .slide:not(#slide-0) {
+      padding: 20px;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(107, 63, 160, 0.1);
+    }
+
+    .navbar-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      padding: 8px 16px;
+      border-radius: 20px;
+      background: #F0F0F0;
+      border: 2px solid transparent;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      color: var(--text);
+    }
+
+    .nav-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(107, 63, 160, 0.2);
+    }
+
+    .nav-pill.active {
+      background: var(--secondary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .navbar-actions {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--secondary);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .btn-icon:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 12px rgba(107, 63, 160, 0.3);
+    }
+
+    /* SLIDE 0: PORTADA */
+    .cover-hero {
+      flex: 1;
+      min-height: 0;
+      background-image: url('images/img01_cover.jpg');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .cover-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.0) 40%, rgba(5,4,106,0.75) 100%);
+    }
+
+    .cover-overlay-text {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 20px;
+      color: white;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .cover-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      opacity: 0.9;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .cover-vacation {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #FFD700;
+      margin: 5px 0 15px 0;
+      line-height: 1.1;
+    }
+
+    .cover-subtitle {
+      font-size: 14px;
+      margin-bottom: 10px;
+      opacity: 0.95;
+    }
+
+    .cover-unit {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .lesson-plan-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+    }
+
+    .lesson-plan-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .cover-topics {
+      position: absolute;
+      top: 70px;
+      right: 20px;
+      z-index: 3;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      max-width: 200px;
+      backdrop-filter: blur(10px);
+    }
+
+    .cover-topics h4 {
+      font-size: 12px;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+      color: #FFD700;
+    }
+
+    .cover-topics ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .cover-topics li {
+      margin-bottom: 5px;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .cover-topics li:before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #FFD700;
+    }
+
+        /* COVER IMAGE CONTAINER */
+    .cover-image-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .cover-image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* COVER INFO OVERLAY */
+    .cover-info-overlay {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 2;
+      color: white;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .cover-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+      opacity: 0.9;
+    }
+
+    .cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .cover-title span {
+      color: #FFD700;
+    }
+
+    .cover-meta {
+      font-size: 14px;
+      margin-bottom: 20px;
+      opacity: 0.95;
+    }
+
+    .lesson-plan-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+    }
+
+    .lesson-plan-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* COVER TOPICS */
+    .cover-topics {
+      position: absolute;
+      bottom: 280px;
+      right: 20px;
+      z-index: 2;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 250px;
+      backdrop-filter: blur(10px);
+    }
+
+    .cover-topics h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      margin-top: 0;
+    }
+
+    .cover-topics ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .cover-topics li {
+      margin-bottom: 5px;
+      padding-left: 15px;
+      position: relative;
+    }
+
+    .cover-topics li:before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #FFD700;
+    }
+
+    /* COVER BUTTONS */
+    .cover-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 8px;
+      background: rgba(5, 4, 106, 0.97);
+    }
+
+    .cover-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.15s, opacity 0.15s;
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .cover-btn:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    .cover-btn-name {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .cover-btn-sub {
+      display: block;
+      font-size: 10px;
+      opacity: 0.9;
+    }
+
+
+    /* CONTENT AREA */
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .slide-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    /* WARM-UP: LIFE CHAPTERS */
+    .timeline-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .timeline-item {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(107, 63, 160, 0.1);
+      border-left: 5px solid var(--secondary);
+      animation: slideInLeft 0.6s ease-out both;
+    }
+
+    .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+    .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+    .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+
+    .timeline-item h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .timeline-item p {
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* VOCABULARY */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .vocab-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(107, 63, 160, 0.1);
+      cursor: pointer;
+      transition: all 0.3s;
+      animation: fadeInUp 0.6s ease-out both;
+      border: 2px solid transparent;
+    }
+
+    .vocab-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(107, 63, 160, 0.2);
+      border-color: var(--secondary);
+    }
+
+    .vocab-card.active {
+      background: var(--light-bg);
+      border-color: var(--secondary);
+    }
+
+    .vocab-image {
+      width: 100%;
+      height: 120px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--light-bg) 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .vocab-term {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .vocab-pronunciation {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      color: #7F8C8D;
+      line-height: 1.5;
+    }
+
+    /* MATCHING GAME */
+    .matching-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .matching-column {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(107, 63, 160, 0.1);
+    }
+
+    .matching-column h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .matching-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .matching-pill {
+      padding: 12px 16px;
+      background: var(--light-bg);
+      border: 2px solid var(--secondary);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .matching-pill:hover {
+      background: var(--secondary);
+      color: white;
+      transform: translateX(5px);
+    }
+
+    .matching-pill.selected {
+      background: var(--secondary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(107, 63, 160, 0.3);
+    }
+
+    .matching-pill.correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: white;
+    }
+
+    .matching-pill.incorrect {
+      background: var(--error);
+      border-color: var(--error);
+      color: white;
+    }
+
+    /* GRAMMAR */
+    .grammar-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .grammar-card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(107, 63, 160, 0.1);
+      border-top: 4px solid var(--secondary);
+    }
+
+    .grammar-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+
+    .grammar-image {
+      width: 100%;
+      height: 150px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--light-bg) 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      margin-bottom: 15px;
+    }
+
+    .grammar-content {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    /* PUZZLE */
+    .puzzle-container {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(107, 63, 160, 0.1);
+      margin-top: 20px;
+    }
+
+    .puzzle-item {
+      margin-bottom: 20px;
+      padding: 15px;
+      background: var(--light-bg);
+      border-radius: 10px;
+      border-left: 4px solid var(--secondary);
+    }
+
+    .puzzle-sentence {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .puzzle-input {
+      padding: 10px 15px;
+      border: 2px solid var(--secondary);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: 'Barlow', sans-serif;
+      width: 100%;
+    }
+
+    /* SORTING GAME */
+    .sorting-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .sorting-column {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(107, 63, 160, 0.1);
+      min-height: 300px;
+    }
+
+    .sorting-column h3 {
+      color: white;
+      background: var(--secondary);
+      padding: 10px 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .sorting-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sorting-item {
+      padding: 12px;
+      background: var(--light-bg);
+      border: 2px solid var(--secondary);
+      border-radius: 8px;
+      cursor: move;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .sorting-item:hover {
+      transform: translateX(5px);
+      box-shadow: 0 4px 12px rgba(107, 63, 160, 0.2);
+    }
+
+    /* EXIT TICKET */
+    .exit-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .exit-category-btn {
+      padding: 15px;
+      border: 2px solid var(--secondary);
+      background: white;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s;
+      color: var(--text);
+    }
+
+    .exit-category-btn:hover {
+      background: var(--light-bg);
+      transform: translateY(-3px);
+    }
+
+    .exit-category-btn.active {
+      background: var(--secondary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(107, 63, 160, 0.3);
+    }
+
+    .exit-model {
+      background: var(--light-bg);
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
+      border-left: 4px solid var(--secondary);
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    .word-bank {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 15px;
+      border: 2px dashed var(--secondary);
+    }
+
+    .word-bank-title {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .word-bank-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .word-bank-item {
+      padding: 6px 12px;
+      background: var(--accent);
+      border-radius: 15px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    /* HOMEWORK */
+    .homework-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .homework-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(107, 63, 160, 0.1);
+      border-top: 4px solid var(--secondary);
+      animation: fadeInUp 0.6s ease-out both;
+    }
+
+    .homework-card:nth-child(1) { animation-delay: 0.1s; border-top-color: #FF6B6B; }
+    .homework-card:nth-child(2) { animation-delay: 0.2s; border-top-color: #3498DB; }
+    .homework-card:nth-child(3) { animation-delay: 0.3s; border-top-color: #27AE60; }
+
+    .homework-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .homework-card h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .homework-card p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #7F8C8D;
+    }
+
+    /* MODAL */
+    #lp-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    #lp-overlay.active {
+      display: flex;
+    }
+
+    #lp-modal {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 800px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    #lp-modal h2 {
+      color: var(--primary);
+      margin-bottom: 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+    }
+
+    #lp-modal h3 {
+      color: var(--secondary);
+      margin-top: 20px;
+      margin-bottom: 10px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    #lp-modal p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .lp-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      background: var(--secondary);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .lp-close:hover {
+      transform: rotate(90deg);
+      background: var(--primary);
+    }
+
+    /* MODAL DE RESPUESTAS */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 8000;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      max-width: 500px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      animation: popIn 0.4s ease-out;
+    }
+
+    .modal-content.success {
+      border-top: 5px solid var(--success);
+    }
+
+    .modal-content.error {
+      border-top: 5px solid var(--error);
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+
+    .modal-text {
+      font-size: 16px;
+      color: var(--text);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .modal-btn {
+      padding: 12px 30px;
+      background: var(--secondary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .modal-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(107, 63, 160, 0.3);
+    }
+
+    /* ANIMACIONES */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes typewriter {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- SLIDE 0: PORTADA -->
+    <div class="slide active" id="slide-0" style="padding-top:0;">
+      <div class="cover-hero" style="flex:1;min-height:0;">
+        <div class="cover-overlay" style="background-image: url('images/img01_cover.jpg');"></div>
+        <div class="cover-overlay-text">
+          <span class="cover-tag">GO SENIORS · L4 · UNIT 5</span>
+          <div class="cover-title">Unit 5</div>
+          <div class="cover-vacation">Taking Transportation</div>
+          <div class="cover-subtitle">Session 1</div>
+          <div class="cover-unit">Modes of Transportation · SHOULD & COULD · 60 min</div>
+        </div>
+        <button class="lesson-plan-btn" onclick="toggleLP()">📋 Lesson Plan</button>
+        <div class="cover-topics">
+          <h4>Topics:</h4>
+          <ul>
+            <li>Modes of transportation</li>
+            <li>Travel scenarios</li>
+            <li>Using SHOULD and COULD</li>
+            <li>Giving advice and alternatives</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cover-buttons">
+        <button class="cover-btn" onclick="goTo(1)" style="background:#FF6B6B;">
+          <span class="cover-btn-name">Warm-up</span>
+          <span class="cover-btn-sub">This or that?</span>
+        </button>
+        <button class="cover-btn" onclick="goTo(2)" style="background:#9B59B6;">
+          <span class="cover-btn-name">Vocabulary</span>
+          <span class="cover-btn-sub">Transportation modes</span>
+        </button>
+        <button class="cover-btn" onclick="goTo(3)" style="background:#3498DB;">
+          <span class="cover-btn-name">Vocab Practice</span>
+          <span class="cover-btn-sub">Word match</span>
+        </button>
+        <button class="cover-btn" onclick="goTo(4)" style="background:#27AE60;">
+          <span class="cover-btn-name">Grammar</span>
+          <span class="cover-btn-sub">SHOULD & COULD</span>
+        </button>
+        <button class="cover-btn" onclick="goTo(5)" style="background:#F39C12;">
+          <span class="cover-btn-name">Grammar P1</span>
+          <span class="cover-btn-sub">Practice 1</span>
+        </button>
+        <button class="cover-btn" onclick="goTo(6)" style="background:#1ABC9C;">
+          <span class="cover-btn-name">Grammar P2</span>
+          <span class="cover-btn-sub">Sorting</span>
+        </button>
+        <button class="cover-btn" onclick="goTo(7)" style="background:#E74C3C;">
+          <span class="cover-btn-name">Exit Ticket</span>
+          <span class="cover-btn-sub">Your choice</span>
+        </button>
+        <button class="cover-btn" onclick="goTo(8)" style="background:#8E44AD;">
+          <span class="cover-btn-name">Homework</span>
+          <span class="cover-btn-sub">Book exercises</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SLIDE 1: WARM-UP -->
+    <div class="slide" id="slide-1">
+      <div class="navbar">
+        <div class="navbar-pills" id="nav-pills-1"></div>
+        <div class="navbar-actions">
+          <button class="btn-icon" onclick="goTo(0)">◄</button>
+          <button class="btn-icon" onclick="toggleLP()">📋</button>
+        </div>
+      </div>
+      <div class="content">
+        <h2 class="slide-title">Life Chapters Timeline</h2>
+        <div class="timeline-container" id="warmup-content"></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: VOCABULARY -->
+    <div class="slide" id="slide-2">
+      <div class="navbar">
+        <div class="navbar-pills" id="nav-pills-2"></div>
+        <div class="navbar-actions">
+          <button class="btn-icon" onclick="goTo(0)">◄</button>
+          <button class="btn-icon" onclick="toggleLP()">📋</button>
+        </div>
+      </div>
+      <div class="content">
+        <h2 class="slide-title">Vocabulary: Picture & Label</h2>
+        <div class="vocab-grid" id="vocab-content"></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: VOCABULARY PRACTICE -->
+    <div class="slide" id="slide-3">
+      <div class="navbar">
+        <div class="navbar-pills" id="nav-pills-3"></div>
+        <div class="navbar-actions">
+          <button class="btn-icon" onclick="goTo(0)">◄</button>
+          <button class="btn-icon" onclick="toggleLP()">📋</button>
+        </div>
+      </div>
+      <div class="content">
+        <h2 class="slide-title">Vocabulary Practice: Matching Game</h2>
+        <div class="matching-container" id="matching-content"></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: GRAMMAR -->
+    <div class="slide" id="slide-4">
+      <div class="navbar">
+        <div class="navbar-pills" id="nav-pills-4"></div>
+        <div class="navbar-actions">
+          <button class="btn-icon" onclick="goTo(0)">◄</button>
+          <button class="btn-icon" onclick="toggleLP()">📋</button>
+        </div>
+      </div>
+      <div class="content">
+        <h2 class="slide-title">Grammar: SHOULD vs COULD</h2>
+        <div class="grammar-grid" id="grammar-content"></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: GRAMMAR PRACTICE 1 -->
+    <div class="slide" id="slide-5">
+      <div class="navbar">
+        <div class="navbar-pills" id="nav-pills-5"></div>
+        <div class="navbar-actions">
+          <button class="btn-icon" onclick="previousExercise()">◀</button>
+          <span id="exercise-counter" style="font-weight: 600; color: var(--primary);">1 / 5</span>
+          <button class="btn-icon" onclick="nextExercise()">▶</button>
+          <button class="btn-icon" onclick="goTo(0)">◄</button>
+          <button class="btn-icon" onclick="toggleLP()">📋</button>
+        </div>
+      </div>
+      <div class="content">
+        <h2 class="slide-title">Grammar Practice 1: Puzzle</h2>
+        <div class="puzzle-container" id="puzzle-content"></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: GRAMMAR PRACTICE 2 -->
+    <div class="slide" id="slide-6">
+      <div class="navbar">
+        <div class="navbar-pills" id="nav-pills-6"></div>
+        <div class="navbar-actions">
+          <button class="btn-icon" onclick="goTo(0)">◄</button>
+          <button class="btn-icon" onclick="toggleLP()">📋</button>
+        </div>
+      </div>
+      <div class="content">
+        <h2 class="slide-title">Grammar Practice 2: Sorting Game</h2>
+        <div class="sorting-container" id="sorting-content"></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 7: EXIT TICKET -->
+    <div class="slide" id="slide-7">
+      <div class="navbar">
+        <div class="navbar-pills" id="nav-pills-7"></div>
+        <div class="navbar-actions">
+          <button class="btn-icon" onclick="goTo(0)">◄</button>
+          <button class="btn-icon" onclick="toggleLP()">📋</button>
+        </div>
+      </div>
+      <div class="content">
+        <h2 class="slide-title">Exit Ticket: My Favorite Transportation</h2>
+        <div id="exit-ticket-content"></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 8: HOMEWORK -->
+    <div class="slide" id="slide-8">
+      <div class="navbar">
+        <div class="navbar-pills" id="nav-pills-8"></div>
+        <div class="navbar-actions">
+          <button class="btn-icon" onclick="goTo(0)">◄</button>
+          <button class="btn-icon" onclick="toggleLP()">📋</button>
+        </div>
+      </div>
+      <div class="content">
+        <h2 class="slide-title">Daily Homework</h2>
+        <div class="homework-grid" id="homework-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON PLAN MODAL -->
+  <div id="lp-overlay">
+    <div id="lp-modal">
+      <button class="lp-close" onclick="toggleLP()">✕</button>
+      <h2>Weekly Lesson Plan</h2>
+      <div id="lp-content"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DE RESPUESTAS -->
+  <div class="modal-overlay" id="response-modal">
+    <div class="modal-content" id="modal-content">
+      <h3 class="modal-title" id="modal-title">Great!</h3>
+      <p class="modal-text" id="modal-text">Correct answer!</p>
+      <button class="modal-btn" onclick="closeModal()">Continue</button>
+    </div>
+  </div>
+
+  <script>
+    // DATA
+    const VOCAB_DATA = [
+      { term: 'One-way ticket', pronunciation: '/wʌn-weɪ ˈtɪkɪt/' },
+      { term: 'Round-trip ticket', pronunciation: '/ˈraʊnd-trɪp ˈtɪkɪt/' },
+      { term: 'Flight', pronunciation: '/flaɪt/' },
+      { term: 'Window seat', pronunciation: '/ˈwɪndoʊ siːt/' },
+      { term: 'Aisle seat', pronunciation: '/aɪl siːt/' },
+      { term: 'Direct flight', pronunciation: '/dəˈrɛkt flaɪt/' },
+      { term: 'Non-stop flight', pronunciation: '/ˌnɑn ˈstɑp flaɪt/' }
+    ];
+
+    const MATCHING_DATA = [
+      { left: 'One-way ticket', right: 'A ticket for a single journey' },
+      { left: 'Round-trip ticket', right: 'A ticket for going and returning' },
+      { left: 'Flight', right: 'A journey by airplane' },
+      { left: 'Window seat', right: 'A seat next to the window' },
+      { left: 'Aisle seat', right: 'A seat next to the aisle' },
+      { left: 'Direct flight', right: 'A flight without stops' },
+      { left: 'Non-stop flight', right: 'A flight with no intermediate stops' }
+    ];
+
+    const PUZZLE_DATA = [
+      { 
+        context: 'You are planning a trip and need advice.',
+        sentence: 'You _____ book your flight in advance.', 
+        answer: 'should', 
+        options: ['should', 'could'] 
+      },
+      { 
+        context: 'You have two different ways to travel.',
+        sentence: 'We _____ take the train or the bus.', 
+        answer: 'could', 
+        options: ['should', 'could'] 
+      },
+      { 
+        context: 'You want to give advice about comfort.',
+        sentence: 'She _____ wear comfortable shoes for the trip.', 
+        answer: 'should', 
+        options: ['should', 'could'] 
+      },
+      { 
+        context: 'You are offering options to your friend.',
+        sentence: 'They _____ travel by car or by plane.', 
+        answer: 'could', 
+        options: ['should', 'could'] 
+      },
+      { 
+        context: 'You are giving important advice.',
+        sentence: 'I _____ check the weather before traveling.', 
+        answer: 'should', 
+        options: ['should', 'could'] 
+      }
+    ];
+
+    const GRAMMAR_DATA = [
+      {
+        title: 'SHOULD (Advice)',
+        description: 'Use SHOULD to give advice or recommendations.',
+        structures: [
+          {
+            type: 'Affirmative',
+            examples: ['You should arrive early.']
+          },
+          {
+            type: 'Negative',
+            examples: ['You should not arrive late.']
+          },
+          {
+            type: 'Yes/No Questions & Short Answers',
+            examples: ['Should you arrive early?', 'Yes, you should.', 'No, you should not.']
+          },
+          {
+            type: 'Information Questions',
+            examples: ['When should you arrive?']
+          },
+          {
+            type: 'Contractions',
+            examples: ["shouldn't (should not)"]
+          }
+        ]
+      },
+      {
+        title: 'COULD (Alternatives)',
+        description: 'Use COULD to suggest alternatives or possibilities.',
+        structures: [
+          {
+            type: 'Affirmative',
+            examples: ['You could take a taxi.']
+          },
+          {
+            type: 'Negative',
+            examples: ['You could not take a taxi.']
+          },
+          {
+            type: 'Yes/No Questions & Short Answers',
+            examples: ['Could you take a taxi?', 'Yes, I could.', 'No, I could not.']
+          },
+          {
+            type: 'Information Questions',
+            examples: ['How could you travel?']
+          },
+          {
+            type: 'Contractions',
+            examples: ["couldn't (could not)"]
+          }
+        ]
+      }
+    ];
+
+
+    const SORTING_DATA = [
+      { situation: 'You want to travel far and fast.', answer: 'should', example: 'You should take a flight to save time.' },
+      { situation: 'You have two ways to get there.', answer: 'could', example: 'You could take the bus or the train.' },
+      { situation: 'You need a recommendation.', answer: 'should', example: 'You should book your tickets in advance.' },
+      { situation: 'You have options to choose from.', answer: 'could', example: 'You could travel by car or by plane.' },
+      { situation: 'You want advice about travel.', answer: 'should', example: 'You should wear comfortable shoes for the trip.' },
+      { situation: 'There are several possibilities.', answer: 'could', example: 'You could stay at a hotel or an Airbnb.' },
+      { situation: 'You are giving guidance.', answer: 'should', example: 'You should check the weather before traveling.' },
+      { situation: 'You are suggesting alternatives.', answer: 'could', example: 'You could travel during the day or at night.' },
+      { situation: 'You are recommending something.', answer: 'should', example: 'You should visit the museum when you arrive.' },
+      { situation: 'You are offering choices.', answer: 'could', example: 'You could eat at a restaurant or cook at home.' }
+    ];
+
+    const EXIT_TICKET_DATA = [
+      { category: 'Long distances', image: 'img16_long_distances.jpg' },
+      { category: 'In the city', image: 'img17_in_the_city.jpg' },
+      { category: 'On the road', image: 'img21_on_the_road.jpg' },
+      { category: 'In your neighborhood', image: 'img22_in_your_neighborhood.jpg' },
+      { category: 'Hanging out with friends', image: 'img23_hanging_out_with_friends.jpg' }
+    ];
+
+    const WARMUP_DATA = [
+      {
+        stage: 'Childhood',
+        description: 'Playing in parks and having fun with friends.',
+        questions: [
+          'What was your favorite place to play?',
+          'Who did you spend time with?',
+          'What activities did you enjoy most?'
+        ],
+        example: 'When I was a child, I loved playing in the park near my house. I spent time with my friends playing games and having fun. My favorite activity was playing soccer.'
+      },
+      {
+        stage: 'Teenage Years',
+        description: 'Going to school and spending time with classmates.',
+        questions: [
+          'What was your school like?',
+          'What did you like about your teenage years?',
+          'What was important to you at that time?'
+        ],
+        example: 'During my teenage years, I went to a great school where I made many friends. I enjoyed spending time with my classmates and participating in sports. School was an important part of my life.'
+      },
+      {
+        stage: 'Early Adulthood',
+        description: 'Starting first job and being independent.',
+        questions: [
+          'What was your first job?',
+          'How did it feel to be independent?',
+          'What challenges did you face?'
+        ],
+        example: 'In my early adulthood, I started my first job as a sales assistant. It was exciting to be independent and earn my own money. I learned a lot and developed important skills.'
+      },
+      {
+        stage: 'Middle Age',
+        description: 'Working in professional or family environment.',
+        questions: [
+          'What is your career like now?',
+          'How has your life changed?',
+          'What are your responsibilities?'
+        ],
+        example: 'In my middle age, I work as a manager in a professional environment. My life has changed significantly with more responsibilities at work and at home. I balance my career with family commitments.'
+      },
+      {
+        stage: 'Present',
+        description: 'Interacting with modern technology and current lifestyle.',
+        questions: [
+          'How do you use technology in your daily life?',
+          'What is your current lifestyle like?',
+          'What are your goals for the future?'
+        ],
+        example: 'Today, I use modern technology constantly for work and personal communication. My lifestyle is dynamic and connected. I am focused on personal growth and achieving my professional goals.'
+      }
+    ];
+
+    const LP_DATA = {
+      overview: 'Unit 5 focuses on transportation vocabulary, SHOULD vs COULD modal verbs, and discussing travel preferences.',
+      objectives: 'By the end of this unit, students will be able to discuss transportation schedules, book travel services, understand airport announcements, and describe transportation problems using modal verbs.',
+      activities: {
+        warmup: 'Life Chapters Timeline - Students reveal layers progressively to describe life stages.',
+        vocabulary: 'Picture & Label - 7 transportation terms with pronunciation practice.',
+        vocabPractice: 'Matching Game - 7 terms matched with descriptions.',
+        grammar: 'SHOULD vs COULD - Visual diagrams and clear examples contextualized to transportation.',
+        grammarP1: 'Puzzle - 5 transportation situations using SHOULD or COULD.',
+        grammarP2: 'Sorting Game - 5 situations classified into SHOULD (Advice) or COULD (Alternatives).',
+        exitTicket: 'My Favorite Transportation - 5 categories with 3-sentence model.',
+        homework: 'pp. 95-105 - Read Unit Introduction, complete exercises: Match ticket types with descriptions, complete sentences with SHOULD or COULD.'
+      }
+    };
+
+    let currentSlide = 0;
+    let currentExercise = 0;
+    let selectedLeft = null;
+    let selectedRight = null;
+
+    // FUNCIONES PRINCIPALES
+    function goTo(slide) {
+      document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+      document.getElementById(`slide-${slide}`).classList.add('active');
+      currentSlide = slide;
+      updateNavbars();
+    }
+
+    function updateNavbars() {
+      const slides = ['Warm-up', 'Vocabulary', 'Vocab Practice', 'Grammar', 'Grammar P1', 'Grammar P2', 'Exit Ticket', 'Homework'];
+      for (let i = 1; i <= 8; i++) {
+        const container = document.getElementById(`nav-pills-${i}`);
+        if (container) {
+          container.innerHTML = slides.map((name, idx) => 
+            `<button class="nav-pill ${idx + 1 === currentSlide ? 'active' : ''}" onclick="goTo(${idx + 1})">${name}</button>`
+          ).join('');
+        }
+      }
+    }
+
+    function toggleLP() {
+      const overlay = document.getElementById('lp-overlay');
+      overlay.classList.toggle('active');
+      if (overlay.classList.contains('active')) {
+        renderLP();
+      }
+    }
+
+    function renderLP() {
+      const content = document.getElementById('lp-content');
+      content.innerHTML = `
+        <h3>Unit 5, Level 4, Session 1: Taking Transportation</h3>
+        <p><strong>Duration:</strong> 60 minutes</p>
+        <h3>Unit Overview</h3>
+        <p>${LP_DATA.overview}</p>
+        <h3>Learning Objectives</h3>
+        <p>${LP_DATA.objectives}</p>
+        <h3>Activities</h3>
+        <p><strong>Warm-up:</strong> ${LP_DATA.activities.warmup}</p>
+        <p><strong>Vocabulary:</strong> ${LP_DATA.activities.vocabulary}</p>
+        <p><strong>Vocabulary Practice:</strong> ${LP_DATA.activities.vocabPractice}</p>
+        <p><strong>Grammar:</strong> ${LP_DATA.activities.grammar}</p>
+        <p><strong>Grammar Practice 1:</strong> ${LP_DATA.activities.grammarP1}</p>
+        <p><strong>Grammar Practice 2:</strong> ${LP_DATA.activities.grammarP2}</p>
+        <p><strong>Exit Ticket:</strong> ${LP_DATA.activities.exitTicket}</p>
+        <p><strong>Homework:</strong> ${LP_DATA.activities.homework}</p>
+      `;
+    }
+
+    // RENDER FUNCTIONS
+    function renderWarmup() {
+      const content = document.getElementById('warmup-content');
+      const images = ['img02_childhood.jpg', 'img03_teenage_years.jpg', 'img04_early_adulthood.jpg', 'img05_middle_age.jpg', 'img06_present.jpg'];
+      content.innerHTML = WARMUP_DATA.map((item, idx) => `
+        <div class="accordion-item" style="margin-bottom: 15px;">
+          <div class="accordion-header" onclick="toggleAccordion(this)" style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 15px; background: linear-gradient(135deg, #E1B8E7 0%, #F3E5F5 100%); border-radius: 10px; font-weight: 600; color: #3D1A47;">
+            <span>${item.stage}</span>
+            <span style="font-size: 18px; transition: transform 0.3s;">▼</span>
+          </div>
+          <div class="accordion-content" style="display: none; padding: 20px; background: #F9F7FB; border-radius: 10px; margin-top: 5px;">
+            <img src="images/${images[idx]}" style="width: 100%; height: 280px; object-fit: contain; background: white; border-radius: 10px; margin-bottom: 15px;">
+            <p style="margin-bottom: 15px; line-height: 1.6; color: #2C3E50;">${item.description}</p>
+            <button onclick="openWarmupModal(${idx})" style="background: var(--secondary); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;">See Guiding Questions & Example</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleAccordion(header) {
+      const content = header.nextElementSibling;
+      const isOpen = content.style.display !== 'none';
+      document.querySelectorAll('.accordion-content').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.accordion-header span:last-child').forEach(el => el.style.transform = 'rotate(0deg)');
+      if (!isOpen) {
+        content.style.display = 'block';
+        header.querySelector('span:last-child').style.transform = 'rotate(180deg)';
+      }
+    }
+
+    function openWarmupModal(index) {
+      const item = WARMUP_DATA[index];
+      const modal = document.getElementById('response-modal');
+      const content = document.getElementById('modal-content');
+      content.className = 'modal-content';
+      content.innerHTML = `
+        <h3 class="modal-title">${item.stage}</h3>
+        <div style="text-align: left; margin: 20px 0;">
+          <h4 style="color: var(--secondary); margin-bottom: 10px; font-weight: 600;">Guiding Questions:</h4>
+          <ul style="margin-left: 20px; line-height: 1.8;">
+            ${item.questions.map(q => `<li>${q}</li>`).join('')}
+          </ul>
+          <h4 style="color: var(--secondary); margin-top: 20px; margin-bottom: 10px; font-weight: 600;">Teacher Example:</h4>
+          <p style="background: var(--light-bg); padding: 15px; border-radius: 8px; border-left: 4px solid var(--secondary); line-height: 1.8;">${item.example}</p>
+        </div>
+        <button class="modal-btn" onclick="closeModal()">Close</button>
+      `;
+      modal.classList.add('active');
+    }
+
+    function renderVocab() {
+      const content = document.getElementById('vocab-content');
+      const images = ['img07_one_way_ticket.jpg', 'img08_round_trip_ticket.jpg', 'img09_flight.jpg', 'img10_window_seat.jpg', 'img11_aisle_seat.jpg', 'img12_direct_flight.jpg', 'img13_nonstop_flight.jpg'];
+      content.innerHTML = VOCAB_DATA.map((vocab, idx) => `
+        <div class="vocab-card" onclick="selectVocab(this)">
+          <img src="images/${images[idx]}" style="width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 10px;">
+          <div class="vocab-term">${vocab.term}</div>
+          <div class="vocab-pronunciation">${vocab.pronunciation}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderMatching() {
+      const content = document.getElementById('matching-content');
+      const shuffledRight = [...MATCHING_DATA].sort(() => Math.random() - 0.5);
+      
+      content.innerHTML = `
+        <div class="matching-column">
+          <h3>Transportation Terms</h3>
+          <div class="matching-pills" id="left-pills">
+            ${MATCHING_DATA.map((item, idx) => `
+              <div class="matching-pill" onclick="selectLeft(this, '${item.left}')">${item.left}</div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="matching-column">
+          <h3>Descriptions</h3>
+          <div class="matching-pills" id="right-pills">
+            ${shuffledRight.map((item, idx) => `
+              <div class="matching-pill" onclick="selectRight(this, '${item.right}')">${item.right}</div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectLeft(element, value) {
+      document.querySelectorAll('#left-pills .matching-pill').forEach(p => p.classList.remove('selected'));
+      element.classList.add('selected');
+      selectedLeft = value;
+      checkMatch();
+    }
+
+    function selectRight(element, value) {
+      document.querySelectorAll('#right-pills .matching-pill').forEach(p => p.classList.remove('selected'));
+      element.classList.add('selected');
+      selectedRight = value;
+      checkMatch();
+    }
+
+    function checkMatch() {
+      if (selectedLeft && selectedRight) {
+        const match = MATCHING_DATA.find(m => m.left === selectedLeft && m.right === selectedRight);
+        if (match) {
+          showModal('Correct!', `${selectedLeft} is ${selectedRight}.`, true);
+          document.querySelectorAll('#left-pills .matching-pill').forEach(p => {
+            if (p.textContent === selectedLeft) p.classList.add('correct');
+          });
+          document.querySelectorAll('#right-pills .matching-pill').forEach(p => {
+            if (p.textContent === selectedRight) p.classList.add('correct');
+          });
+          selectedLeft = null;
+          selectedRight = null;
+        } else {
+          showModal('Try Again', 'This pair does not match. Try again!', false);
+          selectedLeft = null;
+          selectedRight = null;
+        }
+      }
+    }
+
+    function renderGrammar() {
+      const content = document.getElementById('grammar-content');
+      const images = ['img14_should_advice.jpg', 'img15_could_alternative.jpg'];
+      content.innerHTML = GRAMMAR_DATA.map((grammar, idx) => `
+        <div class="grammar-main-card">
+          <div class="grammar-header">
+            <h2 style="font-size: 28px; color: var(--primary); margin-bottom: 15px;">${grammar.title}</h2>
+            <img src="images/${images[idx]}" style="width: 100%; height: 180px; object-fit: cover; border-radius: 10px; margin-bottom: 15px;">
+            <p style="font-size: 16px; margin-bottom: 20px; color: #2C3E50;">${grammar.description}</p>
+          </div>
+          <div class="grammar-structures">
+            ${grammar.structures.map(struct => `
+              <div class="structure-panel">
+                <h4 style="background: var(--secondary); color: white; padding: 12px 15px; border-radius: 8px; margin-bottom: 12px; font-weight: 700;">${struct.type}</h4>
+                <ul style="list-style: none; padding-left: 0;">
+                  ${struct.examples.map(ex => `
+                    <li style="padding: 10px 15px; background: #F9F7FB; margin-bottom: 8px; border-left: 4px solid var(--secondary); border-radius: 4px; font-family: 'Space Mono', monospace; font-size: 14px;">${ex}</li>
+                  `).join('')}
+                </ul>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPuzzle() {
+      const puzzle = PUZZLE_DATA[currentExercise];
+      const content = document.getElementById('puzzle-content');
+      content.innerHTML = `
+        <div class="puzzle-item">
+          <div class="puzzle-context" style="background: #F3E5F5; padding: 15px; border-radius: 10px; margin-bottom: 20px; font-size: 15px; color: #2C3E50; border-left: 4px solid var(--secondary);">
+            <strong>Context:</strong> ${puzzle.context}
+          </div>
+          <div class="puzzle-sentence" style="font-size: 18px; font-weight: 600; margin-bottom: 20px; color: var(--primary);">
+            ${puzzle.sentence}
+          </div>
+          <div class="puzzle-options" style="display: flex; gap: 15px; justify-content: center;">
+            ${puzzle.options.map(option => `
+              <button class="puzzle-option" onclick="checkPuzzleAnswer(this.textContent.trim())" style="padding: 12px 30px; font-size: 16px; font-weight: 600; border: 2px solid var(--secondary); background: white; color: var(--secondary); border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                ${option.toUpperCase()}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('exercise-counter').textContent = `${currentExercise + 1} / ${PUZZLE_DATA.length}`;
+    }
+
+    function checkPuzzleAnswer(selected) {
+      const puzzle = PUZZLE_DATA[currentExercise];
+      if (selected.toLowerCase() === puzzle.answer.toLowerCase()) {
+        showModal('Correct!', `The answer is: ${puzzle.answer.toUpperCase()}`, true);
+      } else {
+        showModal('Try Again', `The correct answer is: ${puzzle.answer.toUpperCase()}`, false);
+      }
+    }
+
+    function nextExercise() {
+      if (currentExercise < PUZZLE_DATA.length - 1) {
+        currentExercise++;
+        renderPuzzle();
+      }
+    }
+
+    function previousExercise() {
+      if (currentExercise > 0) {
+        currentExercise--;
+        renderPuzzle();
+      }
+    }
+
+    function renderSorting() {
+      const content = document.getElementById('sorting-content');
+      const shuffled = [...SORTING_DATA].sort(() => Math.random() - 0.5);
+      const col1 = shuffled.slice(0, 5);
+      const col2 = shuffled.slice(5, 10);
+      
+      content.innerHTML = `
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+          <div class="sorting-column" ondragover="dragOver(event)" ondrop="dropItem(event, 'should')" style="padding: 20px; background: #E8F5E9; border: 3px dashed var(--secondary); border-radius: 10px; min-height: 100px;">
+            <h3 style="color: white; margin: 0 0 15px 0; font-size: 18px; font-weight: 700;">SHOULD (Advice)</h3>
+            <div id="should-column"></div>
+          </div>
+          <div class="sorting-column" ondragover="dragOver(event)" ondrop="dropItem(event, 'could')" style="padding: 20px; background: #E3F2FD; border: 3px dashed var(--secondary); border-radius: 10px; min-height: 100px;">
+            <h3 style="color: white; margin: 0 0 15px 0; font-size: 18px; font-weight: 700;">COULD (Alternatives)</h3>
+            <div id="could-column"></div>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; overflow-y: auto; flex: 1;">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            ${col1.map((item, idx) => `
+              <div class="sorting-item" draggable="true" data-situation="${item.situation}" data-answer="${item.answer}" data-example="${item.example}" style="padding: 12px; background: #F3E5F5; border-radius: 8px; cursor: move; border: 2px solid var(--secondary); font-size: 14px; min-height: 50px; display: flex; align-items: center;">
+                ${item.situation}
+              </div>
+            `).join('')}
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            ${col2.map((item, idx) => `
+              <div class="sorting-item" draggable="true" data-situation="${item.situation}" data-answer="${item.answer}" data-example="${item.example}" style="padding: 12px; background: #F3E5F5; border-radius: 8px; cursor: move; border: 2px solid var(--secondary); font-size: 14px; min-height: 50px; display: flex; align-items: center;">
+                ${item.situation}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      
+      document.querySelectorAll('.sorting-item').forEach(item => {
+        item.addEventListener('dragstart', dragStartHandler);
+      });
+    }
+
+    let draggedItem = { situation: '', answer: '', example: '' };
+
+    function dragStartHandler(e) {
+      draggedItem = {
+        situation: e.target.dataset.situation,
+        answer: e.target.dataset.answer,
+        example: e.target.dataset.example
+      };
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', draggedItem.answer);
+    }
+
+    function dragOver(e) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+    }
+
+    function dropItem(e, target) {
+      e.preventDefault();
+      const correct = draggedItem.answer === target;
+      
+      if (correct) {
+        showSortingModal(draggedItem.situation, target, draggedItem.example, true);
+      } else {
+        showSortingModal(draggedItem.situation, target, draggedItem.example, false);
+      }
+    }
+
+    function showSortingModal(situation, target, example, isCorrect) {
+      const modal = document.getElementById('sorting-modal') || createSortingModal();
+      const title = isCorrect ? 'Correct!' : 'Try Again';
+      const modelExample = target === 'should' 
+        ? 'You should book your tickets in advance for better prices.'
+        : 'You could travel by train or by bus, depending on your schedule.';
+      
+      modal.innerHTML = `
+        <div style="background: white; padding: 30px; border-radius: 15px; max-width: 600px; box-shadow: 0 10px 40px rgba(0,0,0,0.3);">
+          <h2 style="color: ${isCorrect ? 'var(--secondary)' : '#E74C3C'}; margin-top: 0;">${title}</h2>
+          <p style="font-size: 16px; color: #2C3E50; margin-bottom: 20px;"><strong>Situation:</strong> ${situation}</p>
+          <p style="font-size: 16px; color: #2C3E50; margin-bottom: 20px;"><strong>Your answer:</strong> ${target.toUpperCase()}</p>
+          
+          <div style="background: #F3E5F5; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+            <p style="font-size: 14px; color: #666; margin: 0 0 10px 0;"><strong>Model Example:</strong></p>
+            <p style="font-size: 16px; color: var(--primary); margin: 0; font-weight: 600;">${modelExample}</p>
+          </div>
+          
+          <p style="font-size: 14px; color: #666; margin-bottom: 10px;"><strong>Now create your own example:</strong></p>
+          <textarea id="student-example" placeholder="Type your example here..." style="width: 100%; height: 80px; padding: 10px; border: 2px solid var(--secondary); border-radius: 8px; font-family: 'Barlow', sans-serif; font-size: 14px;"></textarea>
+          
+          <button onclick="closeSortingModal()" style="margin-top: 20px; padding: 12px 30px; background: var(--secondary); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer;">Done</button>
+        </div>
+      `;
+      modal.classList.add('active');
+      modal.style.display = 'flex';
+    }
+
+    function createSortingModal() {
+      const modal = document.createElement('div');
+      modal.id = 'sorting-modal';
+      modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 9998;';
+      document.body.appendChild(modal);
+      return modal;
+    }
+
+    function closeSortingModal() {
+      const modal = document.getElementById('sorting-modal');
+      if (modal) {
+        modal.classList.remove('active');
+        modal.style.display = 'none';
+      }
+    }
+
+    function checkDropAnswer(answer, column) {
+      if (answer === column) {
+        showModal('Correct!', `This situation belongs to ${column.toUpperCase()}.`, true);
+      } else {
+        showModal('Try Again', `This situation belongs to ${answer.toUpperCase()}.`, false);
+      }
+    }
+
+    function renderExitTicket() {
+      const content = document.getElementById('exit-ticket-content');
+      content.innerHTML = `
+        <div class="exit-categories">
+          ${EXIT_TICKET_DATA.map((cat, idx) => `
+            <button class="exit-category-btn" onclick="selectExitCategory(this, '${cat.category}')" style="display: flex; flex-direction: column; align-items: center; padding: 10px;">
+              <img src="images/${cat.image}" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px; margin-bottom: 8px;">
+              <span>${cat.category}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="exit-model">
+          <strong>Model:</strong> I prefer traveling by subway because it's fast and economical. I can avoid traffic and arrive on time.
+        </div>
+        <div class="word-bank">
+          <div class="word-bank-title">Transportation Options:</div>
+          <div class="word-bank-items">
+            <span class="word-bank-item">Train</span>
+            <span class="word-bank-item">Bus</span>
+            <span class="word-bank-item">Taxi</span>
+            <span class="word-bank-item">Airplane</span>
+            <span class="word-bank-item">Car</span>
+            <span class="word-bank-item">Bicycle</span>
+            <span class="word-bank-item">Subway</span>
+            <span class="word-bank-item">Walking</span>
+          </div>
+        </div>
+        <div class="word-bank">
+          <div class="word-bank-title">Reasons:</div>
+          <div class="word-bank-items">
+            <span class="word-bank-item">it's fast</span>
+            <span class="word-bank-item">it's economical</span>
+            <span class="word-bank-item">it's comfortable</span>
+            <span class="word-bank-item">it's convenient</span>
+            <span class="word-bank-item">it's safe</span>
+            <span class="word-bank-item">it's relaxing</span>
+            <span class="word-bank-item">it's fun</span>
+            <span class="word-bank-item">it's eco-friendly</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectExitCategory(element, category) {
+      document.querySelectorAll('.exit-category-btn').forEach(btn => btn.classList.remove('active'));
+      element.classList.add('active');
+    }
+
+    function renderHomework() {
+      const content = document.getElementById('homework-content');
+      content.innerHTML = `
+        <div class="homework-card">
+          <div class="homework-icon">📖</div>
+          <h3>Reading</h3>
+          <p>Read the Unit Introduction (pp. 95-96). Understand the context of transportation and travel services.</p>
+        </div>
+        <div class="homework-card">
+          <div class="homework-icon">✍️</div>
+          <h3>Writing</h3>
+          <p>Complete exercises: Match ticket types with their descriptions. Complete sentences using SHOULD or COULD (pp. 97-99).</p>
+        </div>
+        <div class="homework-card">
+          <div class="homework-icon">🎤</div>
+          <h3>Speaking</h3>
+          <p>Prepare to discuss your favorite transportation method and explain why using SHOULD or COULD (pp. 100-105).</p>
+        </div>
+      `;
+    }
+
+    function showModal(title, text, isSuccess) {
+      const modal = document.getElementById('response-modal');
+      const content = document.getElementById('modal-content');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-text').textContent = text;
+      content.className = `modal-content ${isSuccess ? 'success' : 'error'}`;
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('response-modal').classList.remove('active');
+    }
+
+    function selectVocab(element) {
+      document.querySelectorAll('.vocab-card').forEach(card => card.classList.remove('active'));
+      element.classList.add('active');
+    }
+
+    // INIT
+    document.addEventListener('DOMContentLoaded', () => {
+      renderWarmup();
+      renderVocab();
+      renderMatching();
+      renderGrammar();
+      renderPuzzle();
+      renderSorting();
+      renderExitTicket();
+      renderHomework();
+      renderLP();
+      updateNavbars();
+    });
+  </script>
+</body>
+</html>
